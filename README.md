@@ -1,51 +1,45 @@
 
 # 🎓 Student Grades Prediction
 
+A machine learning regression project designed to predict students' final mathematics grades using academic performance and study-related features.
+
 ![Student Grades Prediction](prediction.png)
 
-## 📌 Project Overview
+## Project Overview
 
-This project aims to predict students' final mathematics grades using machine learning regression algorithms.
+This project compares nine regression algorithms to identify the best-performing model for student grade prediction. The selected model is integrated into an interactive Streamlit application.
 
-The dataset contains student performance records from two secondary schools in Portugal. Nine regression models were trained and evaluated to identify the best-performing algorithm.
+## Dataset
 
-An interactive Streamlit application was developed to predict final grades based on student information.
-
-## 📊 Dataset
-
-- Source: UCI Machine Learning Repository
-- Number of students: 395
-- Input features: 5
-- Target variable: G3 (Final Grade)
-- Grade range: 0–20
-
-### Selected Features
+- **Source:** UCI Machine Learning Repository
+- **Samples:** 395 students
+- **Input features:** 5
+- **Target variable:** G3 (Final Grade)
+- **Grade range:** 0–20
+- **Train-test split:** 80% / 20%
 
 | Feature | Description |
 |---|---|
 | G1 | First-period grade |
 | G2 | Second-period grade |
 | studytime | Weekly study time |
-| failures | Number of past class failures |
-| absences | Number of school absences |
-| G3 | Final grade (target variable) |
+| failures | Previous class failures |
+| absences | School absences |
 
-## ⚙️ Project Workflow
+## Methodology
 
-1. Data loading
-2. Exploratory Data Analysis (EDA)
-3. Feature selection
-4. Train-test split
-5. Regression model training
-6. Model performance comparison
-7. Model saving
-8. Streamlit application development
+- Exploratory Data Analysis (EDA)
+- Feature selection
+- Regression model training
+- Model evaluation and comparison
+- Model serialization using Pickle
+- Interactive application development
 
-## 🤖 Machine Learning Models
+## Model Performance
 
 | Model | R² | RMSE | MAE |
 |---|---:|---:|---:|
-| Gradient Boosting | 0.8579 | 1.7071 | 1.0618 |
+| **Gradient Boosting** | **0.8579** | **1.7071** | **1.0618** |
 | XGBoost | 0.8537 | 1.7318 | 1.0882 |
 | Decision Tree | 0.8412 | 1.8045 | 1.0949 |
 | K-Nearest Neighbors | 0.8260 | 1.8887 | 1.2127 |
@@ -55,72 +49,63 @@ An interactive Streamlit application was developed to predict final grades based
 | Ridge | 0.7823 | 2.1128 | 1.3392 |
 | Linear Regression | 0.7822 | 2.1134 | 1.3394 |
 
-## 🏆 Best Performing Model
+**Best Model:** Gradient Boosting Regressor
 
-**Gradient Boosting Regressor**
+The selected model explains approximately 85.79% of the variance in final grades, with a mean absolute error of 1.06 grade points on the test set.
 
-- R²: 0.8579
-- RMSE: 1.7071
-- MAE: 1.0618
-
-Gradient Boosting achieved the highest R² score and the lowest RMSE and MAE values among the evaluated models. Therefore, it was selected for the Streamlit application.
-
-## 💻 Technologies Used
+## Tech Stack
 
 - Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- XGBoost
+- Pandas & NumPy
+- Matplotlib & Seaborn
+- Scikit-learn & XGBoost
 - Pickle
 - Streamlit
 - Google Colab
 
-## 📁 Project Structure
+## Project Structure
 
 | File | Description |
 |---|---|
 | 1-StudentGradesPrediction.ipynb | Data analysis and model training |
-| app.py | Streamlit web application |
+| app.py | Streamlit application |
 | GradientBoostingRegressor.pkl | Trained prediction model |
-| requirements.txt | Required Python libraries |
-| prediction.png | Application screenshot |
+| requirements.txt | Project dependencies |
+| prediction.png | Application preview |
 | README.md | Project documentation |
 
-## 🚀 Installation and Usage
+## Installation and Usage
 
-Install the required libraries:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Streamlit application:
+Launch the application:
 
 ```bash
 streamlit run app.py
 ```
 
-## 🌐 Streamlit Application
+## Application Features
 
-The application provides:
+- Interactive final grade prediction
+- Regression model comparison
+- Academic performance visualization
+- Dataset and feature information
 
-- Interactive student grade prediction
-- Model performance comparison
-- Grade comparison charts
-- Dataset and project information
+## Limitations
 
-## 📚 References
+The model relies on historical data from two Portuguese schools. Previous grades are strong predictors, and performance on students from other schools has not been validated.
+
+## References
 
 - [UCI Student Performance Dataset](https://archive.ics.uci.edu/dataset/320/student+performance)
-- [Student Grades Prediction – Aman Kharwal](https://amanxai.com/2021/04/16/student-grades-prediction-with-machine-learning/)
+- [Original Project Reference](https://amanxai.com/2021/04/16/student-grades-prediction-with-machine-learning/)
 
-## 👨‍💻 Author
+## Author
 
-**Önder Coşkun**
-
-Data Scientist
+**Önder Coşkun** | Data Scientist
 
 [GitHub Profile](https://github.com/ondercoskun-34)
